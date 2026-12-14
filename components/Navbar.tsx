@@ -25,11 +25,12 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="w-full px-4 pt-3 sm:px-6 sm:pt-4">
-      <div
-        ref={menuRef}
-        className="relative mx-auto flex h-11 max-w-3xl items-center justify-between border border-[#0A0A0A] bg-white px-3.5 sm:h-12 sm:px-5"
-      >
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 w-full bg-white/90 px-4 pt-3 backdrop-blur-sm sm:px-6 sm:pt-4">
+        <div
+          ref={menuRef}
+          className="relative mx-auto flex h-11 max-w-3xl items-center justify-between border border-[#0A0A0A] bg-white px-3.5 sm:h-12 sm:px-5"
+        >
         {/* Left: Brand Mark | UTTAM.DEV | Waving Hand */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <Link href="/" aria-label="Uttam Home" className="flex items-center">
@@ -133,7 +134,9 @@ export default function Navbar() {
             </ul>
           </nav>
         )}
-      </div>
-    </header>
+        </div>
+      </header>
+      <div aria-hidden="true" className="h-14 sm:h-16" />
+    </>
   );
 }
