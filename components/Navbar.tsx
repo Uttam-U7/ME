@@ -19,9 +19,9 @@ export default function Navbar() {
   }, []);
 
   const navItems = [
-    { label: "Projects", href: "#projects" },
-    { label: "About", href: "#about" },
-    { label: "Connect", href: "#connect" },
+    { label: "Projects", href: "/#projects" },
+    { label: "About", href: "/about" },
+    { label: "Connect", href: "/#connect" },
   ];
 
   return (
