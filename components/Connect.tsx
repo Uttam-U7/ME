@@ -84,11 +84,10 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com", key: "github" },
-  { label: "X (Twitter)", href: "https://x.com", key: "x" },
+  { label: "GitHub", href: "https://github.com/Uttam-U7", key: "github" },
+  { label: "X (Twitter)", href: "https://x.com/UttamU_08", key: "x" },
   { label: "Reddit", href: "https://reddit.com", key: "reddit" },
-  { label: "LinkedIn", href: "https://linkedin.com", key: "linkedin" },
-  { label: "YouTube", href: "https://youtube.com", key: "youtube" },
+  { label: "LinkedIn", href: "https://linkedin.com", key: "linkedin" }
 ];
 
 function CategoryIcon({
@@ -173,7 +172,7 @@ export default function SkillsAndConnect() {
   const activeCategory =
     SKILL_CATEGORIES.find((cat) => cat.id === activeId) ?? SKILL_CATEGORIES[0];
 
-  const email = "uttam@example.com";
+  const email = "uamz.1111@gmail.com";
 
   const handleCopyEmail = async () => {
     try {
