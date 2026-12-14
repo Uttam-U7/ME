@@ -1,0 +1,147 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, ShieldCheck, RefreshCw, Database } from "lucide-react";
+import { ProjectItem } from "@/data/projects";
+
+export default function PaymentGatewayCaseStudy({ project }: { project: ProjectItem }) {
+  return (
+    <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      {/* Back Navigation */}
+      <Link
+        href="/#projects"
+        className="inline-flex items-center gap-2 rounded-md border border-[#0A0A0A] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:bg-neutral-100"
+      >
+        <ArrowLeft className="h-3.5 w-3.5 stroke-[2]" />
+        <span>Back to Projects</span>
+      </Link>
+
+      {/* Header */}
+      <header className="mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#737373]">
+          <span>
+            <span className="text-[#FF5A1F]">CASE STUDY</span> / {project.category}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[#0A0A0A]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {project.statusLabel}
+          </span>
+        </div>
+
+        <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
+          {project.title}
+        </h1>
+
+        <p className="mt-2.5 text-sm leading-relaxed text-[#525252] sm:text-base">
+          {project.intro}
+        </p>
+
+        {/* Action Links */}
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#FF5A1F] bg-[#FF5A1F] px-4 text-sm font-medium text-white transition-opacity hover:opacity-95"
+          >
+            <span>Visit Live App</span>
+            <ArrowUpRight className="h-4 w-4 stroke-[1.9]" />
+          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#0A0A0A] bg-white px-4 text-sm font-medium text-[#0A0A0A] transition-colors hover:bg-neutral-50"
+            >
+              <span>Source Code</span>
+              <ArrowUpRight className="h-4 w-4 stroke-[1.9]" />
+            </a>
+          )}
+        </div>
+      </header>
+
+      {/* Hero Preview */}
+      <div className="mt-7 overflow-hidden rounded-xl border border-[#0A0A0A] bg-white">
+        <img
+          src={project.imageUrl}
+          alt={project.title}
+          className="h-52 w-full object-cover sm:h-72"
+        />
+      </div>
+
+      {/* Key Metrics Strip */}
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-lg border border-[#0A0A0A] bg-white p-4">
+          <div className="font-mono text-[11px] uppercase text-[#737373]">Reliability</div>
+          <div className="mt-1 text-xl font-bold text-[#0A0A0A]">99.98%</div>
+          <div className="mt-0.5 text-xs text-[#525252]">Webhook delivery &amp; sync</div>
+        </div>
+        <div className="rounded-lg border border-[#0A0A0A] bg-white p-4">
+          <div className="font-mono text-[11px] uppercase text-[#737373]">Duplicate Rate</div>
+          <div className="mt-1 text-xl font-bold text-[#FF5A1F]">0.00%</div>
+          <div className="mt-0.5 text-xs text-[#525252]">Redis idempotency locks</div>
+        </div>
+        <div className="rounded-lg border border-[#0A0A0A] bg-white p-4">
+          <div className="font-mono text-[11px] uppercase text-[#737373]">Verification</div>
+          <div className="mt-1 text-xl font-bold text-[#0A0A0A]">&lt; 45ms</div>
+          <div className="mt-0.5 text-xs text-[#525252]">HMAC signature &amp; ledger write</div>
+        </div>
+      </div>
+
+      {/* Deep-Dive Sections */}
+      <div className="mt-8 space-y-6">
+        <section className="rounded-xl border border-[#0A0A0A] bg-white p-5 sm:p-6">
+          <h2 className="text-lg font-semibold text-[#0A0A0A]">01 / The Problem</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#525252]">
+            Standard checkout integrations frequently suffer from dropped client redirects,
+            retry storms on slow mobile networks, and out-of-order webhook events—leading to
+            double-billed customers or paid orders stuck in a pending state.
+          </p>
+        </section>
+
+        <section className="rounded-xl border border-[#0A0A0A] bg-white p-5 sm:p-6">
+          <h2 className="text-lg font-semibold text-[#0A0A0A]">02 / System Architecture</h2>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3.5">
+              <ShieldCheck className="h-4 w-4 text-[#FF5A1F]" />
+              <h3 className="mt-2 text-sm font-semibold text-[#0A0A0A]">Idempotency Layer</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#525252]">
+                Every order initiation requires a unique client idempotency key cached in Redis
+                to guarantee single execution.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3.5">
+              <RefreshCw className="h-4 w-4 text-[#FF5A1F]" />
+              <h3 className="mt-2 text-sm font-semibold text-[#0A0A0A]">Async Webhooks</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#525252]">
+                Incoming Razorpay events are HMAC-verified, deduplicated by event ID, and
+                processed cleanly via FastAPI background workers.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3.5">
+              <Database className="h-4 w-4 text-[#FF5A1F]" />
+              <h3 className="mt-2 text-sm font-semibold text-[#0A0A0A]">Atomic Ledger</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#525252]">
+                PostgreSQL row-level locking transitions order states strictly from CREATED →
+                AUTHORIZED → CAPTURED.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-[#0A0A0A] bg-white p-5 sm:p-6">
+          <h2 className="text-lg font-semibold text-[#0A0A0A]">03 / Tech Stack</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-[#0A0A0A] bg-neutral-50 px-3 py-1 text-xs font-medium text-[#0A0A0A]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </section>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,22 @@
+// use prisma-8
+
+model Project {
+  id          String   @id @onCreate(cuid(2))
+  title       String
+  description String
+  imageUrl    String?
+  techStack   String
+  outcome     String
+  liveUrl     String?
+  githubUrl   String?
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @onCreate(cuid(2))
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
