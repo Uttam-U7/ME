@@ -172,7 +172,7 @@ export default function SkillsAndConnect() {
   const activeCategory =
     SKILL_CATEGORIES.find((cat) => cat.id === activeId) ?? SKILL_CATEGORIES[0];
 
-  const email = "uamz.1111@gmail.com";
+  const email = "uttam.u.dev@gmail.com";
 
   const handleCopyEmail = async () => {
     try {
